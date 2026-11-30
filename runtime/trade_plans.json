@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_daily_summary_date": "2026-11-30",
+  "last_daily_summary_date": "2026-12-01",
   "assets": {
     "bitcoin": {
       "symbol": "BTC",
@@ -1214,10 +1214,76 @@
             ],
             "reason": "closed_candle_conditions_and_deterministic_setup"
           }
+        },
+        {
+          "at_utc": "2026-11-30T20:56:45Z",
+          "event": "assumptions_actionable",
+          "status": "wait",
+          "plan_revision": 3,
+          "details": {
+            "state": "actionable",
+            "scenarios": [
+              {
+                "name": "Pullback Rejection to Overhead Supply",
+                "state": "waiting",
+                "setup_confirmed": true,
+                "assumptions": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "above",
+                    "reference_price": 578.4,
+                    "description": "Closed 1H candle enters the Daily supply zone to confirm bearish HTF location",
+                    "state": "waiting",
+                    "observed_close": 547.74,
+                    "candle_utc": "2026-11-30 19:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 601.35,
+                    "description": "Closed 4H candle above 601.35 violates the Daily supply zone",
+                    "state": "waiting",
+                    "observed_close": 547.74,
+                    "candle_utc": "2026-11-30 16:00:00+00:00"
+                  }
+                ]
+              },
+              {
+                "name": "Breakdown Below Daily Demand",
+                "state": "ready",
+                "setup_confirmed": true,
+                "assumptions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "below",
+                    "reference_price": 550.01,
+                    "description": "Closed 4H candle resolves below the Daily demand zone boundary",
+                    "state": "met",
+                    "observed_close": 547.74,
+                    "candle_utc": "2026-11-30 16:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "above",
+                    "reference_price": 584.24,
+                    "description": "Closed 1H candle reclaims resistance at 584.24",
+                    "state": "waiting",
+                    "observed_close": 547.74,
+                    "candle_utc": "2026-11-30 19:00:00+00:00"
+                  }
+                ]
+              }
+            ],
+            "reason": "closed_candle_conditions_and_deterministic_setup"
+          }
         }
       ],
       "plan": {
-        "status": "wait",
+        "status": "actionable",
         "market_situation": "BNB/USD has fallen to 566.78, departing the previous Daily supply zone (578.40-601.35) and entering the 4H demand zone (560.80-572.12) near 4H support at 566.46. Daily, 4H, and 1H trends and structures remain confirmed bearish with all moving averages aligned downward. However, directional HTF location for the bearish trend is unconfirmed (distance to nearest bearish supply is 11.62 above), while price sits immediately inside bullish demand. Execution is unauthorized (no_setup) and candidate risk context remains not_applicable.",
         "trend": "Bearish across Daily, 4H, and 1H timeframes. EMA alignment is bearish on all frames, and price is trading beneath the SMA50 on Daily (713.69), 4H (607.44), and 1H (584.52).",
         "bias": "Bearish overall across HTF and LTF structure, but constrained near-term by unconfirmed HTF short location due to direct contact with 4H demand (560.80-572.12).",
@@ -1286,8 +1352,8 @@
         "plan_active": true,
         "assessed_at_utc": "2026-11-20T06:13:03Z"
       },
-      "assumption_state": "waiting",
-      "actionable_notified": false,
+      "assumption_state": "actionable",
+      "actionable_notified": true,
       "plan_history": [
         {
           "at_utc": "2026-11-20T06:13:03Z",
