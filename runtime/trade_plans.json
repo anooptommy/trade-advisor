@@ -171,10 +171,76 @@
             ],
             "reason": "closed_candle_conditions_and_deterministic_setup"
           }
+        },
+        {
+          "at_utc": "2026-12-18T04:24:51Z",
+          "event": "assumptions_actionable",
+          "status": "wait",
+          "plan_revision": 2,
+          "details": {
+            "state": "actionable",
+            "scenarios": [
+              {
+                "name": "Demand Breakdown Continuation Short",
+                "state": "ready",
+                "setup_confirmed": true,
+                "assumptions": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "below",
+                    "reference_price": 61447.32,
+                    "description": "1H candle closes below 4H demand zone low of 61,447.32",
+                    "state": "met",
+                    "observed_close": 44482.0,
+                    "candle_utc": "2026-12-18 03:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "above",
+                    "reference_price": 62701.81,
+                    "description": "1H candle closes back above 4H demand zone high at 62,701.81",
+                    "state": "waiting",
+                    "observed_close": 44482.0,
+                    "candle_utc": "2026-12-18 03:00:00+00:00"
+                  }
+                ]
+              },
+              {
+                "name": "Dynamic Resistance Retest Short",
+                "state": "waiting",
+                "setup_confirmed": true,
+                "assumptions": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "crosses_below",
+                    "reference_price": 63398.82,
+                    "description": "1H candle tests and closes below 4H EMA9 at 63,398.82",
+                    "state": "waiting",
+                    "observed_close": 44482.0,
+                    "candle_utc": "2026-12-18 03:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 64108.76,
+                    "description": "4H candle closes above 4H EMA21 at 64,108.76",
+                    "state": "waiting",
+                    "observed_close": 44482.0,
+                    "candle_utc": "2026-12-18 00:00:00+00:00"
+                  }
+                ]
+              }
+            ],
+            "reason": "closed_candle_conditions_and_deterministic_setup"
+          }
         }
       ],
       "plan": {
-        "status": "wait",
+        "status": "actionable",
         "market_situation": "BTC/USD has traded down to 62,064.0, directly entering the 1D demand zone (61,618.59 - 63,150.25) and 4H demand zone (61,447.32 - 62,701.81) without triggering the previous supply retest at 65,363.0. The prior short plan target has been reached, invalidating the previous wait setup. Daily, 4H, and 1H trends and structures remain confirmed bearish, but price is now sitting directly inside HTF demand zones.",
         "trend": "Bearish across Daily, 4H, and 1H timeframes, supported by lower-high/lower-low structures and EMA alignments below the SMA50 on all three horizons.",
         "bias": "Bearish.",
@@ -243,8 +309,8 @@
         "plan_active": true,
         "assessed_at_utc": "2026-11-19T22:57:37Z"
       },
-      "assumption_state": "waiting",
-      "actionable_notified": false,
+      "assumption_state": "actionable",
+      "actionable_notified": true,
       "plan_history": [
         {
           "at_utc": "2026-11-19T22:57:37Z",
