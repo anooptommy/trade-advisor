@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_daily_summary_date": "2027-01-01",
+  "last_daily_summary_date": "2027-01-02",
   "assets": {
     "bitcoin": {
       "symbol": "BTC",
@@ -1012,6 +1012,81 @@
             ],
             "reason": "closed_candle_conditions_and_deterministic_setup"
           }
+        },
+        {
+          "at_utc": "2027-01-01T22:01:09Z",
+          "event": "assumptions_revise",
+          "status": "wait",
+          "plan_revision": 1,
+          "details": {
+            "state": "revise",
+            "scenarios": [
+              {
+                "name": "Bearish Rejection at 4H Supply",
+                "state": "invalidated",
+                "setup_confirmed": false,
+                "assumptions": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "above",
+                    "reference_price": 70.2,
+                    "description": "Price tests into 4H supply zone at or above 70.20",
+                    "state": "met",
+                    "observed_close": 72.57,
+                    "candle_utc": "2027-01-01 21:00:00+00:00"
+                  },
+                  {
+                    "timeframe": "1h",
+                    "operator": "crosses_below",
+                    "reference_price": 70.2,
+                    "description": "Closed 1H candle crosses back below 70.20 confirming rejection",
+                    "state": "waiting",
+                    "observed_close": 72.57,
+                    "candle_utc": "2027-01-01 21:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 71.62,
+                    "description": "4H candle closes above the top of 4H supply at 71.62",
+                    "state": "met",
+                    "observed_close": 72.88,
+                    "candle_utc": "2027-01-01 16:00:00+00:00"
+                  }
+                ]
+              },
+              {
+                "name": "Bearish Breakdown Below 4H Demand",
+                "state": "invalidated",
+                "setup_confirmed": false,
+                "assumptions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "below",
+                    "reference_price": 64.17,
+                    "description": "Closed 4H candle closes below 4H demand at 64.17",
+                    "state": "waiting",
+                    "observed_close": 72.88,
+                    "candle_utc": "2027-01-01 16:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 65.72,
+                    "description": "Price reclaims and closes back above 4H demand high at 65.72",
+                    "state": "met",
+                    "observed_close": 72.88,
+                    "candle_utc": "2027-01-01 16:00:00+00:00"
+                  }
+                ]
+              }
+            ],
+            "reason": "closed_candle_conditions_and_deterministic_setup"
+          }
         }
       ],
       "last_plan_attempt_date": "2026-11-20",
@@ -1173,8 +1248,8 @@
         "plan_active": true,
         "assessed_at_utc": "2026-11-19T23:02:26Z"
       },
-      "revision_pending": false,
-      "assumption_state": "waiting",
+      "revision_pending": true,
+      "assumption_state": "revise",
       "actionable_notified": false
     },
     "binancecoin": {
