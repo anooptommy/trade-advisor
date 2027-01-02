@@ -1087,6 +1087,90 @@
             ],
             "reason": "closed_candle_conditions_and_deterministic_setup"
           }
+        },
+        {
+          "at_utc": "2027-01-02T05:16:28Z",
+          "event": "assumptions_waiting",
+          "status": "wait",
+          "plan_revision": 1,
+          "details": {
+            "state": "waiting",
+            "scenarios": [
+              {
+                "name": "Bearish Rejection at 4H Supply",
+                "state": "waiting",
+                "setup_confirmed": false,
+                "assumptions": [
+                  {
+                    "timeframe": "1h",
+                    "operator": "above",
+                    "reference_price": 70.2,
+                    "description": "Price tests into 4H supply zone at or above 70.20",
+                    "state": "waiting",
+                    "observed_close": 68.86,
+                    "candle_utc": "2027-01-02 04:00:00+00:00"
+                  },
+                  {
+                    "timeframe": "1h",
+                    "operator": "crosses_below",
+                    "reference_price": 70.2,
+                    "description": "Closed 1H candle crosses back below 70.20 confirming rejection",
+                    "state": "waiting",
+                    "observed_close": 68.86,
+                    "candle_utc": "2027-01-02 04:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 71.62,
+                    "description": "4H candle closes above the top of 4H supply at 71.62",
+                    "state": "waiting",
+                    "observed_close": 68.45,
+                    "candle_utc": "2027-01-02 00:00:00+00:00"
+                  }
+                ]
+              },
+              {
+                "name": "Bearish Breakdown Below 4H Demand",
+                "state": "invalidated",
+                "setup_confirmed": false,
+                "assumptions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "below",
+                    "reference_price": 64.17,
+                    "description": "Closed 4H candle closes below 4H demand at 64.17",
+                    "state": "waiting",
+                    "observed_close": 68.45,
+                    "candle_utc": "2027-01-02 00:00:00+00:00"
+                  }
+                ],
+                "invalidation_checks": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 65.72,
+                    "description": "Price reclaims and closes back above 4H demand high at 65.72",
+                    "state": "met",
+                    "observed_close": 68.45,
+                    "candle_utc": "2027-01-02 00:00:00+00:00"
+                  }
+                ]
+              }
+            ],
+            "reason": "closed_candle_conditions_and_deterministic_setup"
+          }
+        },
+        {
+          "at_utc": "2027-01-02T05:20:21Z",
+          "event": "plan_revised",
+          "status": "revise",
+          "plan_revision": 2,
+          "details": {
+            "history_id": 6
+          }
         }
       ],
       "last_plan_attempt_date": "2026-11-20",
@@ -1170,86 +1254,154 @@
             "plan_active": true,
             "assessed_at_utc": "2026-11-19T23:02:26Z"
           }
+        },
+        {
+          "at_utc": "2027-01-02T05:20:21Z",
+          "event": "plan_revised",
+          "assessment": {
+            "status": "revise",
+            "market_situation": "HYPE/USD trades at 68.86. The Daily trend has shifted to bullish (price 69.97 above SMA50 64.91, EMA9 67.82 > EMA21 66.65), while 4H trend is neutral (below SMA50 68.87) and 1H trend is neutral. Daily structure remains bearish (LH/LL) and 4H structure is mixed (HH/LL). The market is inside the 4H supply zone (68.73-72.44) but has 0/2 entry confirmations and unconfirmed HTF location interaction, leaving no deterministic candidate setup.",
+            "trend": "Daily trend is bullish (confirmed, EMA alignment true, above SMA50); 4H trend is neutral (unconfirmed, price below SMA50 68.87); 1H trend is neutral (price below SMA50 70.63).",
+            "bias": "Neutral. Daily trend is bullish but conflicted by bearish Daily structure (LH/LL) and neutral 4H/1H timeframes.",
+            "momentum": "Daily momentum is bullish (RSI 57.39, MACD histogram 0.2429). 4H momentum is bearish (RSI 46.78, positive MACD histogram decaying). 1H momentum is bearish (RSI 37.59, MACD histogram -0.5102).",
+            "key_levels": "Overhead Supply/Resistance: 4H supply (68.73 - 72.44), 4H resistance 69.53, 4H EMA9 70.39, Daily supply (70.20 - 72.49), swing highs 70.91 and 71.72. Support/Demand: 4H demand (66.59 - 67.93), 4H support 67.26, Daily EMA9 67.82, Daily SMA50 64.91, lower 4H demand (64.83 - 66.13).",
+            "data_gaps": "Volume data is unavailable across all timeframes (1d, 4h, 1h).",
+            "plan_thesis": "The previous bearish plan is obsolete due to the Daily trend turning bullish. The new watch plan requires waiting for clear directional alignment: either a bullish breakout above 4H supply (72.44) aligning 4H structure with the daily trend, or a bearish structural failure below 4H demand (66.59) aligning lower-timeframe momentum with daily structure.",
+            "scenarios": [
+              {
+                "name": "Bullish 4H Supply Reclaim",
+                "direction": "long",
+                "trigger": "A closed 4H candle above 4H supply top at 72.44.",
+                "action": "Watch for a confirmed 1H pullback holding above 71.72 toward Daily swing resistance 86.71.",
+                "entry_reference": "72.44",
+                "stop_or_invalidation": "69.53",
+                "target_reference": "86.71",
+                "risk_reward": "4.91",
+                "assumptions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 72.44,
+                    "description": "4H candle closes above 4H supply high at 72.44"
+                  }
+                ],
+                "invalidation_conditions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "below",
+                    "reference_price": 69.53,
+                    "description": "4H candle closes back below 4H resistance at 69.53"
+                  }
+                ]
+              },
+              {
+                "name": "Bearish Demand Breakdown",
+                "direction": "short",
+                "trigger": "A closed 4H candle below 4H demand at 66.59.",
+                "action": "Monitor for continuation lower toward lower 4H demand (60.33 - 64.21).",
+                "entry_reference": "66.59",
+                "stop_or_invalidation": "68.73",
+                "target_reference": "60.31",
+                "risk_reward": "2.93",
+                "assumptions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "below",
+                    "reference_price": 66.59,
+                    "description": "4H candle closes below 4H demand low at 66.59"
+                  }
+                ],
+                "invalidation_conditions": [
+                  {
+                    "timeframe": "4h",
+                    "operator": "above",
+                    "reference_price": 68.73,
+                    "description": "4H candle closes back above 4H supply base at 68.73"
+                  }
+                ]
+              }
+            ],
+            "plan_invalidation": "Invalidated if price consolidates between 66.59 and 72.44 without breaking out, or if Daily trend shifts back below SMA50 64.91.",
+            "wait_conditions": "Wait for 4H candle to close decisively outside the 66.59-72.44 zone with at least 2 entry confirmations.",
+            "plan_id": "8d0c289d09cc4363b182883cffdd9051",
+            "plan_revision": 2,
+            "plan_active": true,
+            "assessed_at_utc": "2027-01-02T05:20:21Z"
+          }
         }
       ],
       "plan": {
         "status": "wait",
-        "market_situation": "HYPE/USD trades at 67.69. Daily and 4H trends are confirmed bearish with daily EMA alignment below SMA50. However, both Daily and 4H structures are mixed (Daily has HH/LL; 4H has LH/HL), preventing structure alignment. 1H trend is neutral. The market is currently between 4H supply (70.20-71.62) and 4H demand (64.17-65.72), with no active HTF level interaction or entry confirmations.",
-        "trend": "Bearish on 1D (price below SMA50 80.97, EMA9 71.13, EMA21 74.95) and 4H (price below SMA50 69.06); neutral on 1H (EMAs flat around 68.05-68.12).",
-        "bias": "Bearish bias dictated by higher-timeframe daily and 4-hour trend alignment.",
-        "momentum": "Daily momentum is bearish (RSI 38.84, negative MACD histogram), 4H momentum is mildly bullish (RSI 51.0, positive MACD histogram), and 1H momentum is bearish (RSI 47.15, negative MACD histogram).",
-        "key_levels": "Resistance/Supply: 4H EMA9 (68.15), 4H EMA21 (68.18), 4H supply (70.20 - 71.62), 4H resistance (70.91), Daily supply (71.98 - 73.44). Support/Demand: 4H demand (64.17 - 65.72), 4H support (64.94), 4H lower demand (59.71 - 60.91).",
-        "data_gaps": "Volume data is unavailable across all timeframes. Daily candle data is 22.99 hours old (cached).",
-        "plan_thesis": "Given the broader bearish daily/4H trend, look for short continuation opportunities only after price rallies into overhead 4H supply/resistance and confirms rejection, or stand aside until structure aligns.",
+        "market_situation": "HYPE/USD trades at 68.86. The Daily trend has shifted to bullish (price 69.97 above SMA50 64.91, EMA9 67.82 > EMA21 66.65), while 4H trend is neutral (below SMA50 68.87) and 1H trend is neutral. Daily structure remains bearish (LH/LL) and 4H structure is mixed (HH/LL). The market is inside the 4H supply zone (68.73-72.44) but has 0/2 entry confirmations and unconfirmed HTF location interaction, leaving no deterministic candidate setup.",
+        "trend": "Daily trend is bullish (confirmed, EMA alignment true, above SMA50); 4H trend is neutral (unconfirmed, price below SMA50 68.87); 1H trend is neutral (price below SMA50 70.63).",
+        "bias": "Neutral. Daily trend is bullish but conflicted by bearish Daily structure (LH/LL) and neutral 4H/1H timeframes.",
+        "momentum": "Daily momentum is bullish (RSI 57.39, MACD histogram 0.2429). 4H momentum is bearish (RSI 46.78, positive MACD histogram decaying). 1H momentum is bearish (RSI 37.59, MACD histogram -0.5102).",
+        "key_levels": "Overhead Supply/Resistance: 4H supply (68.73 - 72.44), 4H resistance 69.53, 4H EMA9 70.39, Daily supply (70.20 - 72.49), swing highs 70.91 and 71.72. Support/Demand: 4H demand (66.59 - 67.93), 4H support 67.26, Daily EMA9 67.82, Daily SMA50 64.91, lower 4H demand (64.83 - 66.13).",
+        "data_gaps": "Volume data is unavailable across all timeframes (1d, 4h, 1h).",
+        "plan_thesis": "The previous bearish plan is obsolete due to the Daily trend turning bullish. The new watch plan requires waiting for clear directional alignment: either a bullish breakout above 4H supply (72.44) aligning 4H structure with the daily trend, or a bearish structural failure below 4H demand (66.59) aligning lower-timeframe momentum with daily structure.",
         "scenarios": [
           {
-            "name": "Bearish Rejection at 4H Supply",
-            "direction": "short",
-            "trigger": "Closed 1H candle crossing below 70.20 after testing the 4H supply zone (70.20 - 71.62).",
-            "action": "Monitor for confirmed bearish entry confirmation (e.g. rejection candle or structure break) upon test of supply.",
-            "entry_reference": "70.20",
-            "stop_or_invalidation": "71.62",
-            "target_reference": "64.94",
-            "risk_reward": "3.66",
+            "name": "Bullish 4H Supply Reclaim",
+            "direction": "long",
+            "trigger": "A closed 4H candle above 4H supply top at 72.44.",
+            "action": "Watch for a confirmed 1H pullback holding above 71.72 toward Daily swing resistance 86.71.",
+            "entry_reference": "72.44",
+            "stop_or_invalidation": "69.53",
+            "target_reference": "86.71",
+            "risk_reward": "4.91",
             "assumptions": [
               {
-                "timeframe": "1h",
+                "timeframe": "4h",
                 "operator": "above",
-                "reference_price": 70.2,
-                "description": "Price tests into 4H supply zone at or above 70.20"
-              },
-              {
-                "timeframe": "1h",
-                "operator": "crosses_below",
-                "reference_price": 70.2,
-                "description": "Closed 1H candle crosses back below 70.20 confirming rejection"
+                "reference_price": 72.44,
+                "description": "4H candle closes above 4H supply high at 72.44"
               }
             ],
             "invalidation_conditions": [
               {
                 "timeframe": "4h",
-                "operator": "above",
-                "reference_price": 71.62,
-                "description": "4H candle closes above the top of 4H supply at 71.62"
+                "operator": "below",
+                "reference_price": 69.53,
+                "description": "4H candle closes back below 4H resistance at 69.53"
               }
             ]
           },
           {
-            "name": "Bearish Breakdown Below 4H Demand",
+            "name": "Bearish Demand Breakdown",
             "direction": "short",
-            "trigger": "Closed 4H candle breaking below 4H demand low at 64.17.",
-            "action": "Watch for breakdown continuation toward the next 4H demand zone (59.71 - 60.91).",
-            "entry_reference": "64.17",
-            "stop_or_invalidation": "65.72",
-            "target_reference": "60.91",
-            "risk_reward": "2.10",
+            "trigger": "A closed 4H candle below 4H demand at 66.59.",
+            "action": "Monitor for continuation lower toward lower 4H demand (60.33 - 64.21).",
+            "entry_reference": "66.59",
+            "stop_or_invalidation": "68.73",
+            "target_reference": "60.31",
+            "risk_reward": "2.93",
             "assumptions": [
               {
                 "timeframe": "4h",
                 "operator": "below",
-                "reference_price": 64.17,
-                "description": "Closed 4H candle closes below 4H demand at 64.17"
+                "reference_price": 66.59,
+                "description": "4H candle closes below 4H demand low at 66.59"
               }
             ],
             "invalidation_conditions": [
               {
                 "timeframe": "4h",
                 "operator": "above",
-                "reference_price": 65.72,
-                "description": "Price reclaims and closes back above 4H demand high at 65.72"
+                "reference_price": 68.73,
+                "description": "4H candle closes back above 4H supply base at 68.73"
               }
             ]
           }
         ],
-        "plan_invalidation": "The overall bearish premise is invalidated if price achieves a 1D close above daily resistance at 72.71 or 4H close above swing high 70.91, negating the HTF downtrend alignment.",
-        "wait_conditions": "Wait for price to resolve the current mid-range consolidation between 65.72 and 70.20 and interact directly with defined HTF levels (either supply test or demand breakdown).",
+        "plan_invalidation": "Invalidated if price consolidates between 66.59 and 72.44 without breaking out, or if Daily trend shifts back below SMA50 64.91.",
+        "wait_conditions": "Wait for 4H candle to close decisively outside the 66.59-72.44 zone with at least 2 entry confirmations.",
         "plan_id": "8d0c289d09cc4363b182883cffdd9051",
-        "plan_revision": 1,
+        "plan_revision": 2,
         "plan_active": true,
-        "assessed_at_utc": "2026-11-19T23:02:26Z"
+        "assessed_at_utc": "2027-01-02T05:20:21Z"
       },
-      "revision_pending": true,
-      "assumption_state": "revise",
+      "revision_pending": false,
+      "assumption_state": "waiting",
       "actionable_notified": false
     },
     "binancecoin": {
